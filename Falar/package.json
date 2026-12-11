@@ -1,0 +1,9 @@
+{
+  "name": "robo-falar",
+  "version": "1.0.0",
+  "description": "Bot que fala em nome do dono: /falar canal mensagem",
+  "main": "src/index.js",
+  "scripts": { "deploy": "node src/deploy-commands.js", "start": "node src/index.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "discord.js": "^14.16.3", "dotenv": "^16.4.5" }
+}

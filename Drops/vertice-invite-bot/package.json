@@ -1,0 +1,19 @@
+{
+  "name": "vertice-invite-bot",
+  "version": "1.0.0",
+  "description": "Invite Tracker - Recompensa por Convites (Vértice Store)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "@discordjs/voice": "^0.19.2",
+    "libsodium-wrappers": "^0.8.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

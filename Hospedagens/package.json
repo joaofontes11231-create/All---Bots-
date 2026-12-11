@@ -1,0 +1,21 @@
+{
+  "name": "phymants-pay",
+  "version": "2.0.0",
+  "description": "Phymants Pay - Hospedagem automática de bot de vendas (aluguel por Pix, vitrines, carrinhos e site do dono)",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  },
+  "optionalDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

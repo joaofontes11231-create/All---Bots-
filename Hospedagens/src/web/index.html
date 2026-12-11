@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phymants • Painel do Dono</title>
+<style>
+:root{--bg:#0e0f14;--card:#171923;--card2:#1e2130;--line:#2a2e42;--txt:#e8eaf2;--mut:#8b90a8;--brand:#7c3aed;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:18px;margin:0}.sp{flex:1}.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--card2);border:1px solid var(--line)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+main{max-width:1150px;margin:0 auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{display:block;font-size:22px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{padding:8px 14px;border-radius:9px;background:var(--card);border:1px solid var(--line);cursor:pointer;color:var(--mut)}.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+input,textarea,select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;font:inherit;width:100%}
+textarea{min-height:110px;font-family:ui-monospace,monospace}
+button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer}button:hover{filter:brightness(1.1)}
+button.g{background:var(--card2);border:1px solid var(--line)}button.r{background:var(--bad)}button.k{background:var(--ok)}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}.user{display:flex;align-items:center;gap:10px}.user img,.av{width:34px;height:34px;border-radius:50%;background:var(--card2)}
+code{background:var(--card2);padding:2px 6px;border-radius:6px;font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:20}
+.modal.on{display:flex}.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;max-width:760px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}.kv{background:var(--card2);border-radius:10px;padding:10px 12px}.kv span{display:block;color:var(--mut);font-size:12px}
+.shop{display:flex;justify-content:space-between;gap:10px;background:var(--card2);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:10px;display:none;z-index:50}
+#login{max-width:340px;margin:12vh auto;text-align:center}.err{color:var(--bad);min-height:20px}
+@media(max-width:700px){.hide{display:none}}
+</style>
+</head>
+<body>
+<div id="login" style="display:none">
+  <h1>🛠️ Painel do Dono</h1><p class="mut">Entre com a senha do site</p>
+  <input id="pw" type="password" placeholder="Senha" autocomplete="current-password"><br><br>
+  <button id="go" style="width:100%">Entrar</button><p class="err" id="lerr"></p>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <h1>🛠️ Painel do Dono</h1>
+  <span class="pill" id="botpill">…</span><span class="pill mut" id="clock"></span>
+  <span class="sp"></span><span class="pill" id="live">● ao vivo (1s)</span><button class="g" id="logout">Sair</button>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><div class="tab on" data-t="hosts">Hospedagens</div><div class="tab" data-t="cfg">Planos & painel de aluguel</div></div>
+
+  <section id="t-hosts">
+    <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Buscar por ID do usuário, ID do servidor ou nome…" style="max-width:420px"></div>
+    <table><thead><tr><th>Cliente</th><th>Sistema</th><th class="hide">Servidor</th><th>Vencimento</th><th class="hide">Lojas</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="mut" id="empty" style="display:none">Nenhuma hospedagem encontrada.</p>
+  </section>
+
+  <section id="t-cfg" style="display:none">
+    <div class="box"><h3 style="margin-top:0">💲 Planos de aluguel</h3>
+      <p class="mut">Um por linha: <code>dias:valor</code> — ex.: <code>7:19.90</code>, <code>15:34.90</code>, <code>30:59.90</code>. O menu do painel no Discord atualiza na hora.</p>
+      <textarea id="plans"></textarea><br><br><button id="saveplans">Salvar planos</button></div>
+    <div class="box"><h3 style="margin-top:0">🖼️ Imagem do painel de aluguel</h3>
+      <p class="mut">URL https da imagem/banner (vazio = sem imagem).</p>
+      <div class="row"><input id="image" placeholder="https://..." style="flex:1"><button id="saveimg">Salvar</button></div></div>
+    <div class="box"><h3 style="margin-top:0">🔄 Sincronizar</h3>
+      <p class="mut">Atualiza painéis de aluguel e todas as vitrines publicadas e reconfere os prazos.</p><button id="sync" class="g">Sincronizar agora</button>
+      <p class="mut" id="tokinfo"></p></div>
+  </section>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);let S=null,openId=null,lastKey='',lastProf='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const stateTxt={active:['Ativa','ok'],blocked:['Bloqueada','bad'],expired:['Expirada','bad'],none:['—','mut']};
+function rem(h){if(h.forever)return '♾️ sem vencimento';const ms=h.expiresAt-Date.now();if(h.expiresAt<=0)return '—';if(ms<=0)return 'expirada';
+ const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return `${d}d ${hh}h ${m}m ${s}s`}
+function toast(t,bad){const e=$('#toast');e.textContent=t;e.style.color=bad?'var(--bad)':'var(--txt)';e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ if(r.status===401){showLogin();throw new Error('auth')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Erro');return j}
+function showLogin(){$('#app').style.display='none';$('#login').style.display='block'}
+async function login(){try{await api('/api/login',{password:$('#pw').value});$('#lerr').textContent='';$('#login').style.display='none';$('#app').style.display='block';tick()}catch(e){$('#lerr').textContent=e.message}}
+$('#go').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};
+$('#logout').onclick=async()=>{await api('/api/logout',{}).catch(()=>{});showLogin()};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+ $('#t-hosts').style.display=t.dataset.t==='hosts'?'':'none';$('#t-cfg').style.display=t.dataset.t==='cfg'?'':'none'});
+$('#q').oninput=()=>{lastKey='';render()};
+
+function renderStats(){const s=S.stats,b=S.bot;
+ $('#botpill').innerHTML=b.ready?`<span class="ok">● Bot online</span> ${esc(b.tag||'')} • ${b.ping}ms`:'<span class="bad">● Bot offline</span>';
+ $('#stats').innerHTML=[['Hospedagens',s.hostings],['Ativas',s.active],['Com servidor',s.bound],['Aluguéis pagos',s.rentals],['Faturamento',brl(s.revenue)],['Servidores do bot',b.guilds]]
+  .map(([k,v])=>`<div class="stat"><span class="mut">${k}</span><b>${v}</b></div>`).join('');
+ $('#tokinfo').innerHTML=S.tokenSet?'<span class="ok">🔑 Token do Mercado Pago configurado</span>':'<span class="bad">🔑 Token do Mercado Pago NÃO configurado — use /admin painel no Discord</span>'}
+
+function render(){if(!S)return;renderStats();
+ const q=$('#q').value.trim().toLowerCase();
+ const list=S.hostings.filter(h=>!q||[h.userId,h.guildId,h.username,h.guildName].some(v=>String(v||'').toLowerCase().includes(q)));
+ const key=JSON.stringify(list)+q;
+ if(key!==lastKey){lastKey=key;$('#empty').style.display=list.length?'none':'';
+  $('#rows').innerHTML=list.map(h=>{const [st,cl]=stateTxt[h.state];const on=h.systemOn;
+   return `<tr><td><div class="user">${h.avatar?`<img src="${esc(h.avatar)}">`:'<div class="av"></div>'}<div><b>${esc(h.username||'Usuário')}</b><br><code>${esc(h.userId)}</code></div></div></td>
+   <td><span class="dot" style="background:var(--${on?'ok':'bad'})"></span><b class="${on?'ok':'bad'}">${on?'ATIVO':'DESLIGADO'}</b><br><span class="${cl}">${st}${h.guildId?'':' • sem servidor'}</span></td>
+   <td class="hide">${h.guildId?`${esc(h.guildName||'(bot fora)')}<br><code>${esc(h.guildId)}</code>`:'<span class="mut">—</span>'}</td>
+   <td><span data-exp="${h.userId}">${rem(h)}</span></td><td class="hide">${h.shops.filter(s=>!s.draft).length}</td>
+   <td><button data-p="${h.userId}">Perfil</button></td></tr>`}).join('');
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openProfile(b.dataset.p))}
+ S.hostings.forEach(h=>{const e=document.querySelector(`[data-exp="${h.userId}"]`);if(e)e.textContent=rem(h)});
+ if(openId)renderProfile()}
+
+function openProfile(id){openId=id;lastProf='';$('#sheet').innerHTML='';$('#modal').classList.add('on');renderProfile(true)}
+function closeProfile(){openId=null;$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeProfile()};
+function renderProfile(force){const h=S.hostings.find(x=>x.userId===openId);if(!h){closeProfile();return}
+ const [st,cl]=stateTxt[h.state];const shell=$('#pf');
+ if(!shell||force){$('#sheet').innerHTML=`<div class="row"><h2 style="margin:0" id="ph"></h2><span class="sp"></span><button class="g" onclick="closeProfile()">Fechar ✕</button></div>
+  <div id="pinfo"></div>
+  <div class="box" id="pf"><h3 style="margin-top:0">⏱️ Dias da hospedagem</h3>
+   <div class="row"><button class="k" data-d="7">+7</button><button class="k" data-d="15">+15</button><button class="k" data-d="30">+30</button>
+   <button class="r" data-d="-7">−7</button><button class="r" data-d="-15">−15</button><button class="r" data-d="-30">−30</button></div><br>
+   <div class="row"><input id="cd" type="number" min="1" max="3650" placeholder="Outra quantidade de dias" style="max-width:220px"><button id="cadd" class="k">Adicionar</button><button id="crem" class="r">Remover</button></div>
+   <p class="mut" style="margin-bottom:0">O sistema atualiza na hora e o lojista recebe aviso por DM.</p>
+   <hr style="border-color:var(--line)"><div class="row"><input id="breason" placeholder="Motivo do bloqueio (opcional)" style="flex:1"><button id="bblock" class="r">Bloquear</button><button id="bunblock" class="k">Desbloquear</button></div></div>`;
+  const act=async(days)=>{try{await api('/api/days',{userId:openId,days});toast(`${days>0?'+':''}${days} dia(s) aplicados • DM enviada`);tick(true)}catch(e){toast(e.message,1)}};
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>act(Number(b.dataset.d)));
+  $('#cadd').onclick=()=>{const v=parseInt($('#cd').value);v>0?act(v):toast('Informe os dias',1)};$('#crem').onclick=()=>{const v=parseInt($('#cd').value);v>0?act(-v):toast('Informe os dias',1)};
+  $('#bblock').onclick=async()=>{try{await api('/api/block',{userId:openId,blocked:true,reason:$('#breason').value});toast('Bloqueado');tick(true)}catch(e){toast(e.message,1)}};
+  $('#bunblock').onclick=async()=>{try{await api('/api/block',{userId:openId,blocked:false});toast('Desbloqueado');tick(true)}catch(e){toast(e.message,1)}}}
+ const k=JSON.stringify(h);if(k===lastProf&&!force){ $('#pexp').textContent=rem(h);return}lastProf=k;
+ $('#ph').textContent=`Perfil • ${h.username||'Usuário'}`;
+ $('#pinfo').innerHTML=`<div class="grid">
+  <div class="kv"><span>Sistema</span><b class="${h.systemOn?'ok':'bad'}">${h.systemOn?'● ATIVO':'● DESLIGADO'}</b></div>
+  <div class="kv"><span>Situação</span><b class="${cl}">${st}</b>${h.blockReason?`<br><small>${esc(h.blockReason)}</small>`:''}</div>
+  <div class="kv"><span>Vence em</span><b id="pexp">${rem(h)}</b>${h.expiresAt>0&&!h.forever?`<br><small>${new Date(h.expiresAt).toLocaleString('pt-BR')}</small>`:''}</div>
+  <div class="kv"><span>ID de quem hospedou</span><code>${esc(h.userId)}</code></div>
+  <div class="kv"><span>Servidor</span>${h.guildId?`<b>${esc(h.guildName||'(bot não está mais lá)')}</b><br><code>${esc(h.guildId)}</code>`:'<b class="mut">Nenhum vinculado</b>'}</div>
+  <div class="kv"><span>Pagamento</span><b>${h.mp?'Mercado Pago':'Chave Pix'}</b></div>
+  <div class="kv"><span>Vendas</span><b>${h.sales} • ${brl(h.revenue)}</b></div>
+  <div class="kv"><span>Carrinhos abertos</span><b>${h.openCarts}</b></div></div>
+  <h3>🏪 Lojas / vitrines (${h.shops.length})</h3>${h.shops.length?h.shops.map(s=>`<div class="shop"><div><b>${esc(s.shopName)}</b> <span class="mut">#${s.id}</span><br><span class="mut">${esc(s.product)} • ${brl(s.priceCents)}</span></div>
+   <div style="text-align:right">${s.draft?'<span class="warn">rascunho</span>':s.stock===null?'♾️ ilimitado':s.stock>0?`📦 ${s.stock}`:'<span class="bad">esgotado</span>'}<br><span class="mut">${s.published} publicada(s)</span></div></div>`).join(''):'<p class="mut">Nenhuma vitrine criada.</p>'}`}
+
+async function tick(once){try{S=await api('/api/state');$('#clock').textContent=new Date().toLocaleTimeString('pt-BR');$('#live').className='pill ok';render();
+  if(!tick.cfg){tick.cfg=1;$('#plans').value=S.plans.map(p=>`${p.days}:${(p.cents/100).toFixed(2)}`).join('\n');$('#image').value=S.image}}
+ catch(e){if(e.message!=='auth'){$('#live').className='pill bad';$('#live').textContent='● sem conexão'}}
+ if(once!==true){clearTimeout(tick.t);tick.t=setTimeout(tick,1000)}}
+$('#saveplans').onclick=async()=>{try{const r=await api('/api/plans',{text:$('#plans').value});toast(`${r.plans.length} plano(s) salvos • painel atualizado`)}catch(e){toast(e.message,1)}};
+$('#saveimg').onclick=async()=>{try{await api('/api/image',{url:$('#image').value});toast('Imagem salva • painel atualizado')}catch(e){toast(e.message,1)}};
+$('#sync').onclick=async()=>{try{const r=await api('/api/sync',{});toast(`Painéis: ${r.panels} • vitrines: ${r.refreshed}`)}catch(e){toast(e.message,1)}};
+setInterval(()=>{$('#live').textContent='● ao vivo (1s)'},5000);
+(async()=>{try{await api('/api/state');$('#app').style.display='block';tick()}catch(e){if(e.message!=='auth')showLogin()}})();
+</script>
+</body>
+</html>

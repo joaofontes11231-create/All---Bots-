@@ -1,0 +1,9 @@
+Vértice Store - Invite Tracker
+
+Bot Discord.js v14 de recompensa por convites (2 convites ativos = cargo de Drops).
+
+Render
+Build Command: npm install
+Start Command: npm start
+Environment: TOKEN, GUILD_ID, CARGO_DROPS_ID, LOG_CHANNEL_ID, TURSO_DATABASE_URL, TURSO_AUTH_TOKEN
+Use Turso (o disco do Render é apagado a cada deploy/reinício).

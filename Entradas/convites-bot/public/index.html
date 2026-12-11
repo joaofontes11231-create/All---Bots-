@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convites Painel</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0d1322;--panel2:#0a0f1c;--line:#1b2540;--tx:#e8edf8;--mut:#7f8aa8;--a:#22d3ee;--b:#7c5cff;--ok:#2ee6a0;--bad:#ff5d7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:40px 40px}
+button,input,textarea,select{font:inherit;color:inherit}
+.hide{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;width:min(360px,92vw);display:grid;gap:14px}
+h1{font-size:22px;margin:0}h2{font-size:14px;margin:0 0 14px;color:var(--mut);font-weight:500}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--a)}
+textarea{resize:vertical;min-height:90px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;color:#04101c;background:linear-gradient(135deg,var(--a),var(--b))}
+.btn.ghost{background:var(--panel2);color:var(--tx);border:1px solid var(--line)}
+.btn.danger{background:var(--panel2);color:var(--bad);border:1px solid #3a1a26}
+.app{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700;font-size:20px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+.live{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot.off{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font-size:28px;margin-top:6px}.stat span{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sw{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px}.sw input{width:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+#msg{font-size:13px;color:var(--ok)}
+/* prévia Discord */
+.dc{background:#313338;border-radius:12px;padding:16px;font-family:system-ui,sans-serif;color:#dbdee1}
+.dc .bot{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:15px;font-weight:600}
+.dc .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b))}
+.tag{background:#5865f2;color:#fff;font-size:10px;padding:1px 5px;border-radius:4px}
+.emb{background:#2b2d31;border-left:4px solid var(--b);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;max-width:440px}
+.emb .t{font-weight:700;color:#fff;grid-column:1}.emb .d{grid-column:1;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.emb .th{grid-column:2;grid-row:1/3;width:72px;height:72px;border-radius:8px;background:linear-gradient(135deg,#ff7ab6,#7c5cff);display:grid;place-items:center;font-weight:700;font-size:26px;color:#fff}
+.emb img.bn{grid-column:1/3;width:100%;border-radius:6px;max-height:200px;object-fit:cover}
+.men{background:#5865f24d;color:#c9cdfb;border-radius:4px;padding:0 3px}
+.list{display:grid;gap:10px}
+.item{display:grid;gap:6px;font-size:14px}.item .h{display:flex;justify-content:space-between}
+.bar{height:6px;border-radius:6px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+.ev{font-size:13px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mut)}.ev b{color:var(--tx)}
+.empty{color:var(--mut);font-size:13px}
+.vars{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.6}
+.vars code{background:var(--panel2);padding:1px 6px;border-radius:6px;color:var(--a)}
+</style>
+</head>
+<body>
+<div id="login"><div class="box">
+  <div class="brand"><div class="logo">⚡</div>Convites Painel</div>
+  <div style="display:flex;gap:8px"><input id="pass" type="password" placeholder="Senha do painel" autocomplete="current-password"><button class="btn ghost" id="eye" type="button" style="padding:0 14px">Ver</button></div>
+  <button class="btn" id="go" type="button">Entrar</button>
+  <div id="lerr" style="color:var(--bad);font-size:13px"></div>
+</div></div>
+
+<div class="app hide" id="app">
+  <header>
+    <div class="brand"><div class="logo">⚡</div><span id="srv">Convites Painel</span></div>
+    <div class="live"><span class="dot" id="dot"></span><span id="liveTx">Conectando…</span></div>
+  </header>
+
+  <section class="stats">
+    <div class="card stat"><span>Membros</span><b id="sMem">0</b></div>
+    <div class="card stat"><span>Convites contados</span><b id="sTr">0</b></div>
+    <div class="card stat"><span>Meta (convites)</span><b id="sGoal">0</b></div>
+    <div class="card stat"><span>Ganhadores</span><b id="sWin">0</b></div>
+  </section>
+
+  <div class="grid">
+    <div style="display:grid;gap:18px">
+      <div class="card">
+        <h2>Mensagem de boas-vindas</h2>
+        <div class="row">
+          <div><label>Canal de boas-vindas</label><input id="welcomeChannel" list="chs" placeholder="Escolha ou cole o ID"></div>
+          <div><label>Canal de resgate do prêmio</label><input id="rewardChannel" list="chs" placeholder="Escolha ou cole o ID"></div>
+        </div>
+        <datalist id="chs"></datalist><datalist id="rls"></datalist>
+        <label>Cargo automático ao entrar (opcional)</label><input id="autoRole" list="rls" placeholder="Escolha o cargo ou cole o ID (vazio = nenhum)">
+        <label>Título</label><input id="title">
+        <label>Texto</label><textarea id="text"></textarea>
+        <div class="vars">Variáveis: <code>{user}</code> <code>{inviter}</code> <code>{count}</code> <code>{invites}</code> <code>{server}</code> <code>{goal}</code></div>
+        <div class="row">
+          <div><label>URL da imagem (banner)</label><input id="image" placeholder="https://exemplo.com/banner.png"></div>
+          <div><label>Cor</label><input id="color" type="color" style="padding:4px;height:46px"></div>
+        </div>
+        <div class="sw"><input type="checkbox" id="useAvatar"><span>Mostrar a foto de perfil de quem entrou (miniatura)</span></div>
+      </div>
+
+      <div class="card">
+        <h2>Meta e prêmio</h2>
+        <div class="row">
+          <div><label>Meta de convites por pessoa</label><input id="goal" type="number" min="1"></div>
+          <div><label>Título da DM</label><input id="dmTitle"></div>
+        </div>
+        <label>Texto da DM (use {reward} para o canal de resgate)</label><textarea id="dmText"></textarea>
+        <div class="actions">
+          <button class="btn" id="save">Salvar</button>
+          <button class="btn ghost" id="test">Enviar teste</button>
+          <button class="btn danger" id="reset">Zerar contadores</button>
+          <span id="msg"></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <div class="card"><h2>Prévia ao vivo</h2><div class="dc">
+        <div class="bot"><div class="av"></div>Bot <span class="tag">BOT</span></div>
+        <div class="emb" id="emb"></div>
+      </div></div>
+      <div class="card"><h2>Ranking de convites</h2><div class="list" id="top"></div></div>
+      <div class="card"><h2>Atividade</h2><div id="ev"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let pass = localStorage.getItem('pp') || '', S = null, dirty = false;
+const F = ['welcomeChannel','rewardChannel','autoRole','title','text','color','image','goal','dmTitle','dmText'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api = (u, o = {}) => fetch(u, { ...o, headers: { 'Content-Type': 'application/json', 'x-pass': pass } }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Erro'); return j; });
+
+async function login() {
+  const typed = $('pass').value.trim();
+  pass = typed || pass;
+  $('lerr').textContent = 'Entrando…';
+  let ping;
+  try { ping = await fetch('/api/ping').then(r => r.json()); }
+  catch { $('lerr').textContent = 'Servidor sem resposta. Se estiver no Render grátis, espere ~1 minuto e tente de novo.'; return; }
+  if (!ping.setup) { $('lerr').textContent = 'A variável PANEL_PASSWORD não está definida no servidor (Render → Environment).'; return; }
+  try { await api('/api/state'); localStorage.setItem('pp', pass); $('lerr').textContent = ''; $('login').classList.add('hide'); $('app').classList.remove('hide'); await load(true); stream(); }
+  catch (e) { $('lerr').textContent = e.message === 'senha' ? 'Senha incorreta.' : 'Erro: ' + e.message; localStorage.removeItem('pp'); }
+}
+$('go').onclick = login; $('pass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('eye').onclick = () => { const p = $('pass'); p.type = p.type === 'password' ? 'text' : 'password'; $('eye').textContent = p.type === 'password' ? 'Ver' : 'Ocultar'; };
+if (pass) login();
+
+async function load(fill) {
+  S = await api('/api/state');
+  if (fill || !dirty) { F.forEach(k => $(k).value = S.cfg[k]); $('useAvatar').checked = S.cfg.useAvatar; }
+  $('chs').innerHTML = S.channels.map(c => `<option value="${c.id}">#${esc(c.name)}</option>`).join('');
+  $('rls').innerHTML = S.roles.map(r => `<option value="${r.id}">@${esc(r.name)}</option>`).join('');
+  $('srv').textContent = S.server; $('sMem').textContent = S.members; $('sTr').textContent = S.tracked;
+  $('sGoal').textContent = S.cfg.goal; $('sWin').textContent = S.winners;
+  const goal = S.cfg.goal;
+  $('top').innerHTML = S.top.length ? S.top.map(t => `<div class="item"><div class="h"><span>${esc(t.name)} ${t.won ? '🏆' : ''}</span><b>${t.count}/${goal}</b></div><div class="bar"><i style="width:${Math.min(100, t.count / goal * 100)}%"></i></div></div>`).join('') : '<div class="empty">Ninguém convidou ainda. O ranking aparece aqui quando alguém entrar por convite.</div>';
+  const L = { join: e => `<b>${esc(e.user)}</b> entrou ${e.inviter ? `por <b>${esc(e.inviter)}</b>` : '(convite desconhecido)'}`, leave: e => `<b>${esc(e.user)}</b> saiu`, error: e => `⚠️ <b>Erro:</b> ${esc(e.msg)}`, goal: e => `🏆 <b>${esc(e.user)}</b> bateu a meta` };
+  $('ev').innerHTML = S.events.length ? S.events.slice(0, 8).map(e => `<div class="ev">${L[e.type](e)} · ${new Date(e.at).toLocaleTimeString('pt-BR')}</div>`).join('') : '<div class="empty">Sem atividade ainda.</div>';
+  preview();
+}
+
+function md(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function preview() {
+  const v = { user: '<span class="men">@NovoMembro</span>', inviter: '<span class="men">@Fulano</span>', count: (S?.members || 0) + 1, invites: 3, server: S?.server || 'Servidor', goal: $('goal').value };
+  const f = s => md(s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m).replace(/&lt;span class="men"&gt;/g,'');
+  const rep = s => md(s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+  const em = $('emb'); em.style.borderLeftColor = $('color').value;
+  em.innerHTML = `<div class="t">${rep($('title').value)}</div><div class="d">${rep($('text').value)}</div>` +
+    ($('useAvatar').checked ? '<div class="th">N</div>' : '') +
+    ($('image').value ? `<img class="bn" src="${esc($('image').value)}" onerror="this.remove()">` : '');
+}
+[...F, 'useAvatar'].forEach(k => $(k).addEventListener('input', () => { dirty = true; preview(); }));
+
+function body() { const b = {}; F.forEach(k => b[k] = $(k).value); b.useAvatar = $('useAvatar').checked; return b; }
+const say = (t, bad) => { $('msg').style.color = bad ? 'var(--bad)' : 'var(--ok)'; $('msg').textContent = t; setTimeout(() => $('msg').textContent = '', 3500); };
+$('save').onclick = async () => { try { await api('/api/cfg', { method: 'POST', body: JSON.stringify(body()) }); dirty = false; say('Salvo!'); } catch (e) { say(e.message, 1); } };
+$('test').onclick = async () => { try { await api('/api/cfg', { method: 'POST', body: JSON.stringify(body()) }); dirty = false; await api('/api/test', { method: 'POST' }); say('Teste enviado!'); } catch (e) { say(e.message, 1); } };
+$('reset').onclick = async () => { if (!$('reset').dataset.c) { $('reset').dataset.c = 1; $('reset').textContent = 'Clique de novo para confirmar'; return setTimeout(() => { delete $('reset').dataset.c; $('reset').textContent = 'Zerar contadores'; }, 4000); } delete $('reset').dataset.c; $('reset').textContent = 'Zerar contadores'; await api('/api/reset', { method: 'POST' }); say('Contadores zerados.'); };
+
+function stream() {
+  const es = new EventSource('/api/stream?p=' + encodeURIComponent(pass));
+  es.onopen = () => { $('dot').classList.remove('off'); $('liveTx').textContent = 'Ao vivo'; };
+  es.onmessage = () => load(false);
+  es.onerror = () => { $('dot').classList.add('off'); $('liveTx').textContent = 'Reconectando…'; };
+}
+</script>
+</body>
+</html>
