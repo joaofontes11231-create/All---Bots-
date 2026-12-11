@@ -7,9 +7,18 @@ http.createServer((req, res) => {
   res.end("Vertice Bots Online");
 }).listen(PORT, () => console.log("HTTP ativo na porta " + PORT));
 
-// Inicia os bots
-require("./vendas/index.js"); // confira se o arquivo dentro da pasta chama index.js mesmo
-require("./drops/index.js");
-require("./entradas/index.js");
-require("./falar/index.js");
-require("./hospedagens/index.js");
+function iniciarBot(caminho) {
+  try {
+    require(caminho);
+    console.log("Carregado:", caminho);
+  } catch (err) {
+    console.error("Erro ao carregar", caminho, ":", err.message);
+  }
+}
+
+// Caminhos reais dentro das pastas do repositório
+iniciarBot("./Vendas/Vertice Store - Oficial/index.js");
+iniciarBot("./Drops/vertice-invite-bot/index.js");
+iniciarBot("./Entradas/convites-bot/index.js");
+iniciarBot("./Falar/src/index.js");
+iniciarBot("./Hospedagens/src/index.js");
